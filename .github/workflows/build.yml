@@ -51,9 +51,6 @@ jobs:
         - name: Checkout
           uses: actions/checkout@v7
 
-        - name: Login into Docker Hub
-          run: echo "${{ secrets.DOCKER_HUB_PASSWORD }}" | docker login -u "${{ secrets.DOCKER_HUB_USERNAME }}" --password-stdin
-
         - name: Login into Github Docker Registery
           run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
 
@@ -74,14 +71,11 @@ jobs:
             {
               echo 'tags<<EOF'
               echo "ghcr.io/friendsofshopware/shopware-demo-environment:${PATCH_VERSION}"
-              echo "friendsofshopware/shopware-demo-environment:${PATCH_VERSION}"
               if [ "$IS_LATEST_MINOR" = "true" ]; then
                 echo "ghcr.io/friendsofshopware/shopware-demo-environment:${MINOR_VERSION}"
-                echo "friendsofshopware/shopware-demo-environment:${MINOR_VERSION}"
               fi
               if [ "$IS_LATEST" = "true" ]; then
                 echo "ghcr.io/friendsofshopware/shopware-demo-environment:latest"
-                echo "friendsofshopware/shopware-demo-environment:latest"
               fi
               echo 'EOF'
             } >> "$GITHUB_OUTPUT"
